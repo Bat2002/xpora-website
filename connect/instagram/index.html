@@ -76,7 +76,7 @@
     var state = (query.get("state") || "").replace(/-/g, "+").replace(/_/g, "/");
     while (state.length % 4) state += "=";
     var parsed = JSON.parse(decodeURIComponent(escape(window.atob(state))));
-    if (typeof parsed.r === "string" && /^(xporaapp|exps?):\/\/[^\s]+$/.test(parsed.r)) {
+    if (typeof parsed.r === "string" && /^(xporaapp:\/\/connect|exps?:\/\/(localhost|127\.0\.0\.1|10(\.\d{1,3}){3}|192\.168(\.\d{1,3}){2}|172\.(1[6-9]|2\d|3[01])(\.\d{1,3}){2})(:\d{1,5})?\/--\/connect)$/.test(parsed.r)) {
       target = parsed.r;
     }
   } catch (e) {}
